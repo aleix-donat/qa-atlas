@@ -1,0 +1,40 @@
+# Local demo stack. Not hardened for production exposure; see SECURITY.md.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: atlas
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas"]
+      interval: 5s
+      retries: 10
+  demo:
+    build: ./demo_app
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8100/api/health')"]
+      interval: 5s
+      retries: 10
+  backend:
+    build: ./backend
+    depends_on:
+      db: {condition: service_healthy}
+      demo: {condition: service_healthy}
+    environment:
+      QA_ATLAS_DATABASE_URL: postgresql+psycopg://atlas:${POSTGRES_PASSWORD}@db:5432/atlas
+      QA_ATLAS_TOKENS: ${QA_ATLAS_TOKENS:?set QA_ATLAS_TOKENS in .env}
+      QA_ATLAS_ANTHROPIC_API_KEY: ${QA_ATLAS_ANTHROPIC_API_KEY:-}
+      QA_ATLAS_AI_PROVIDER: ${QA_ATLAS_AI_PROVIDER:-mock}
+      QA_ATLAS_DEMO_BASE_URL: http://demo:8100
+      QA_ATLAS_BOOTSTRAP_TARGETS: demo:8100
+      QA_ATLAS_BOOTSTRAP_ALLOW_PRIVATE: "true"
+    volumes: [artifacts:/data]
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["127.0.0.1:${FRONTEND_PORT:-8080}:8080"]
+volumes:
+  dbdata:
+  artifacts:

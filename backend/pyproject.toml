@@ -1,0 +1,29 @@
+[project]
+name = "qa-atlas-backend"
+version = "1.0.0"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["e2e: drives a real browser against the demo app (slower)"]
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--show-capture=no"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101", "S603", "S607", "S311", "S110", "B008", "E501", "RUF012", "SIM105", "S608", "S112", "RUF005"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B", "RUF", "E702", "E701", "E731"]
+"alembic/*" = ["I", "E", "UP", "RUF"]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = false
+exclude = ["alembic/"]

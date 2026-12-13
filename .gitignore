@@ -1,0 +1,12 @@
+.env
+*.db
+data/
+node_modules/
+dist/
+__pycache__/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+tmp_*
