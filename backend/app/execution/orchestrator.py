@@ -47,7 +47,10 @@ def kill_tree(proc: subprocess.Popen[bytes]) -> None:
         if sys.platform == "win32":
             subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True, timeout=15, check=False)
         else:
-            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+            pgid = os.getpgid(proc.pid)
+            # Never signal our own process group: only a child that leads its own session/group.
+            if pgid != os.getpgid(0):
+                os.killpg(pgid, signal.SIGKILL)
     except (ProcessLookupError, subprocess.TimeoutExpired, PermissionError):
         pass
     try:

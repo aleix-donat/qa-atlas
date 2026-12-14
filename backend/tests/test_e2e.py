@@ -156,7 +156,9 @@ def test_test_timeout_is_enforced(seeded: dict, client: TestClient, monkeypatch:
 
 
 def test_kill_tree_terminates_process() -> None:
-    p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+    # Own session on POSIX, exactly as the orchestrator spawns workers (kill_tree signals the child's group).
+    kwargs: dict[str, Any] = {} if sys.platform == "win32" else {"start_new_session": True}
+    p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], **kwargs)
     assert p.poll() is None
     kill_tree(p)
     assert p.poll() is not None
