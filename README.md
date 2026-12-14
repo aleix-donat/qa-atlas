@@ -39,6 +39,8 @@ docker compose up --build
 
 **5. Load the sample data:** open **Settings → Demo lab** and click **Load demo project**. Then follow the demo flow below.
 
+> Without an Anthropic API key, test proposals come from a deterministic mock provider instead of Claude (it is labelled `mock` in the UI). Set `QA_ATLAS_ANTHROPIC_API_KEY` in `.env` to use Claude.
+
 To stop: `Ctrl+C`, then `docker compose down`. Without Docker see [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Demo flow
