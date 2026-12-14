@@ -4,6 +4,8 @@ QA Atlas answers: *what changed, what is risky, what should we test, what failed
 
 **Want to try it?** Jump to the [Quick start](#quick-start-docker): five steps, only Docker required, and the sign-in token is generated for you.
 
+**Just want to see it?** Watch the [2-minute guided demo](docs/demo/qa-atlas-demo.mp4) (annotated walkthrough: requirement, risk-based test selection, safe execution, failure investigation).
+
 ![Overview](docs/screenshots/overview.png)
 ![Failure investigation](docs/screenshots/failure-investigation.png)
 ![Change impact](docs/screenshots/change-impact.png)
