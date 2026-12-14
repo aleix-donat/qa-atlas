@@ -2,6 +2,8 @@
 
 QA Atlas answers: *what changed, what is risky, what should we test, what failed and why, and what can we trust?* It combines change-impact analysis, test execution, evidence-based failure investigation, flaky-test analytics, exploratory testing, accessibility/visual checks and human-approved AI test generation — with a security-first design.
 
+**Want to try it?** Jump to the [Quick start](#quick-start-docker): five steps, only Docker required, and the sign-in token is generated for you.
+
 ![Overview](docs/screenshots/overview.png)
 ![Failure investigation](docs/screenshots/failure-investigation.png)
 ![Change impact](docs/screenshots/change-impact.png)
