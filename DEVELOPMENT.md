@@ -8,7 +8,7 @@ cd backend
 python -m venv ..\.venv ; ..\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
 python -m playwright install chromium
-$env:QA_ATLAS_TOKENS = "admin:dev-admin,admin:dev-admin2,engineer:dev-eng,viewer:dev-view"
+$env:QA_ATLAS_TOKENS = "admin:dev-admin-token,admin:dev-admin-token2,engineer:dev-engineer-token,viewer:dev-viewer-token"
 $env:QA_ATLAS_AI_PROVIDER = "mock"
 $env:QA_ATLAS_AUTO_CREATE_SCHEMA = "true"     # or: alembic upgrade head
 uvicorn app.main:app --port 8000
@@ -17,7 +17,7 @@ cd demo_app ; pip install -r requirements.txt ; uvicorn main:app --port 8100
 # frontend (new terminal)
 cd frontend ; npm ci ; npm run dev            # http://localhost:5173, proxies /api to :8000
 ```
-Sign in with one of the tokens you set in `QA_ATLAS_TOKENS` (use an `admin` one), then go to **Settings → Demo lab** and click **Load demo project**. The demo app on port 8100 must be running for executions, defect switches and the "Simulate" scenarios. On Windows, keep the venv path short (long paths can break DLL loading).
+Sign in by pasting an admin token (here `dev-admin-token`) into the *API token* field. Every token must be at least 8 characters, otherwise it is silently ignored, then go to **Settings → Demo lab** and click **Load demo project**. The demo app on port 8100 must be running for executions, defect switches and the "Simulate" scenarios. On Windows, keep the venv path short (long paths can break DLL loading).
 
 ## Layout
 `backend/app/{core,security,services,ai,execution,risk,flaky,investigation,explore,quality,generation,routers}`, `demo_app/` (ShopLite), `frontend/src/pages`, `scripts/capture_screenshots.py`.

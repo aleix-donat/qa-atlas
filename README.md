@@ -18,12 +18,26 @@ More: [execution center](docs/screenshots/execution-center.png), [flaky](docs/sc
 - Demo app with 10 switchable defects; real backend data on all 11 screens (seeded history is labelled).
 
 ## Quick start (Docker)
+You only need [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine with Compose). From the repository root:
+
+**1. Create your `.env`** — this generates random tokens and prints the one you will sign in with:
 ```powershell
-copy .env.example .env      # then replace every CHANGE_ME value
+powershell -ExecutionPolicy Bypass -File scripts/init-env.ps1
+```
+On macOS / Linux use `sh scripts/init-env.sh` instead.
+
+**2. Start everything** (the first build takes a few minutes):
+```powershell
 docker compose up --build
 ```
-Open http://127.0.0.1:8080 (set `FRONTEND_PORT` in `.env` if that port is busy), sign in with an `admin` token from `.env`, then open **Settings → Demo lab** and click **Load demo project**.
-Without Docker see [DEVELOPMENT.md](DEVELOPMENT.md).
+
+**3. Open <http://127.0.0.1:8080>** (if that port is busy, add `FRONTEND_PORT=8081` to `.env` and use that port instead).
+
+**4. Sign in:** paste the **admin token** printed in step 1 into the *API token* field and press *Sign in*. It is also in your `.env`, in the line `QA_ATLAS_TOKENS=admin:<token>,...` — the token is the part after `admin:`. (Roles: `viewer` reads, `engineer` runs and approves tests, `admin` also changes settings.)
+
+**5. Load the sample data:** open **Settings → Demo lab** and click **Load demo project**. Then follow the demo flow below.
+
+To stop: `Ctrl+C`, then `docker compose down`. Without Docker see [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Demo flow
 Settings → Demo lab → Load demo project → Overview → Change Impact: choose **Simulate on demo app**, simulate the scenario *Refactor checkout and payment totals* → **Run prioritised plan** → Failure investigation: open the failed checkout test → confirm as defect → Flaky intelligence → Test generation: propose and approve → Accessibility & visual → Settings & audit.
